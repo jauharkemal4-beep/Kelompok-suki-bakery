@@ -42,6 +42,75 @@
     const areaQrisStruk = document.getElementById("areaQrisStruk");
     const btnBelanjaLagi = document.getElementById("btnBelanjaLagi");
 
+    const panelDetailProduk = document.getElementById("panelDetailProduk");
+    const btnTutupDetail = document.getElementById("btnTutupDetail");
+    const detailGambarProduk = document.getElementById("detailGambarProduk");
+    const detailKategoriProduk = document.getElementById("detailKategoriProduk");
+    const detailNamaProduk = document.getElementById("detailNamaProduk");
+    const detailHargaProduk = document.getElementById("detailHargaProduk");
+    const detailDeskripsiProduk = document.getElementById("detailDeskripsiProduk");
+    const btnDetailTambah = document.getElementById("btnDetailTambah");
+    const detailAturJumlah = document.getElementById("detailAturJumlah");
+    const btnDetailKurang = document.getElementById("btnDetailKurang");
+    const btnDetailPlus = document.getElementById("btnDetailPlus");
+    const detailJumlahItem = document.getElementById("detailJumlahItem");
+
+    const labelKategori = {
+        roti: "Roti",
+        kue: "Kue",
+        pastry: "Pastry",
+        jajanan: "Jajanan Tradisional"
+    };
+
+    const deskripsiProduk = {
+        "roti abon": "Roti lembut dengan olesan krim gurih dan taburan abon sapi melimpah di atasnya.",
+        "roti sosis pedas": "Roti empuk berisi sosis pilihan dengan balutan saus pedas gurih yang menggugah selera.",
+        "roti coklat": "Roti manis bertekstur lembut dengan isian coklat lumer yang kaya rasa.",
+        "roti susu": "Roti panggang empuk dengan aroma dan rasa susu manis yang lembut di setiap gigitan.",
+        "roti keju": "Roti lembut dengan isian dan taburan keju parut gurih yang dipanggang keemasan.",
+        "cheese swirl toast": "Roti panggang gulung dengan lapisan keju gurih di tiap lipatannya, cocok untuk sarapan.",
+        "choco raisin": "Roti lembut perpaduan coklat manis dan potongan kismis segar yang legit.",
+        "raisin toast": "Roti tawar panggang bertekstur empuk dengan taburan kismis manis di dalamnya.",
+        "choco cheese": "Roti manis lembut dengan kombinasi isian coklat lumer dan keju gurih yang seimbang.",
+        "roti abon sosis": "Roti gurih dengan isian sosis dan topping abon sapi berlimpah, mengenyangkan dan nikmat.",
+        "roti kopi": "Roti dengan lapisan krim kopi harum renyah di bagian luar dan mentega lembut di bagian dalam.",
+        "Roti Bulat Mini": "Roti bulat polos berukuran mini dengan tekstur empuk dan rasa gurih ringan.",
+        "Roti Tawar": "Roti tawar klasik yang lembut dan padat, cocok disajikan dengan berbagai selai atau isian sandwich.",
+        "Roti tawar tanpa kulit": "Roti tawar kupas tanpa pinggiran kulit, lebih lembut dan praktis untuk sandwich.",
+        "Roti Tawar Gandum utuh": "Roti tawar berbahan gandum utuh kaya serat dengan cita rasa gurih alami yang sehat.",
+        "Roti Tawar Gandum utuh tanpa kulit": "Roti tawar gandum utuh tanpa kulit pinggiran, lembut dan kaya serat untuk menu harian sehat.",
+        "cheesecake": "Kue keju lembut dan creamy dengan rasa gurih manis yang lumer di mulut.",
+        "Blueberry Cheesecake": "Cheesecake lembut berpadu dengan saus selai blueberry segar yang manis asam.",
+        "Kue Pelangi": "Kue bolu berlapis warna-warni cerah dengan olesan krim lembut yang disukai semua usia.",
+        "Kue Lapis Legit Original": "Kue lapis tradisional klasik dengan aroma mentega dan rempah yang harum serta tekstur padat lembut.",
+        "Kue Lapis Legit Keju": "Kue lapis legit berlapis-lapis dengan tambahan parutan keju gurih di antara lapisannya.",
+        "Kue Lapis Legit Prune": "Kue lapis legit premium beraroma mentega dengan potongan buah prune manis legit di tiap lapis.",
+        "Kue Lapis Surabaya": "Kue bolu tiga lapis kuning dan coklat dengan olesan selai manis serta tekstur ekstra lembut.",
+        "Kue Krim Kismis": "Kue bolu lembut berlapis krim manis dengan taburan buah kismis pilihan.",
+        "Kue Krim Red Velvet": "Kue red velvet lembut berwarna merah khas dengan paduan krim keju yang creamy dan nikmat.",
+        "Kue Black Forest": "Kue coklat klasik berlapis krim, selai ceri, dan serutan coklat hitam yang kaya rasa.",
+        "Pastry Sosis": "Puff pastry renyah berlapis-lapis dengan isian sosis gurih di bagian tengahnya.",
+        "Spicy Beef Puff": "Puff pastry renyah berisi tumisan daging sapi cincang berbumbu pedas gurih.",
+        "Spicy Tuna Puff": "Puff pastry renyah keemasan dengan isian daging tuna berbumbu pedas yang nikmat.",
+        "Cheese Tuna Puff": "Puff pastry renyah berisi olahan tuna gurih berpadu dengan lelehan keju.",
+        "Apple Pie": "Pai renyah berisi potongan apel karamel manis dengan aroma kayu manis yang hangat.",
+        "Croissant": "Croissant klasik khas Prancis dengan lapisan renyah di luar dan lembut bermentega di dalam.",
+        "Cheese Croissant": "Croissant renyah berlapis mentega dengan isian dan taburan keju panggang gurih.",
+        "Chocolate Croissant": "Croissant renyah berisi batangan coklat manis yang lumer di bagian dalam.",
+        "Double Chocolate Croissant": "Croissant coklat dengan isian coklat melimpah dan lapisan coklat di bagian luar.",
+        "Dadar Gulung": "Kue dadar pandan lembut berisi unti kelapa parut dan gula merah yang manis legit.",
+        "Kroket": "Kroket kentang lembut berisi tumisan sayur dan daging gurih dengan balutan tepung panir renyah.",
+        "Kue Ku Kacang Hijau": "Kue tradisional kenyal berwarna merah cerah dengan isian pasta kacang hijau manis halus.",
+        "Lemper Ayam": "Ketan gurih santan dengan isian suwiran ayam berbumbu rempah, dibungkus daun pisang harum.",
+        "Lontong": "Lontong nasi padat lembut dengan isian sayuran gurih, cocok untuk camilan atau sarapan.",
+        "Onde-Onde": "Bola ketan goreng berlapis wijen renyah dengan isian kacang hijau manis yang lembut.",
+        "Mochi Kacang Hijau": "Kue mochi kenyal lembut dengan isian kacang hijau manis yang halus.",
+        "Mochi Kacang Merah": "Kue mochi kenyal lembut dengan isian pasta kacang merah manis khas.",
+        "Risol": "Risoles kulit lembut berbalut panir renyah dengan isian sayur dan daging yang gurih.",
+        "Sosis Solo": "Dadar gulung gurih tipis berisi suwiran daging ayam berbumbu manis gurih khas Solo."
+    };
+
+    let produkDetailAktif = null;
     let kategoriAktif = "";
     let metodeKirim = "antar";
     let keranjang = muatKeranjang();
@@ -419,11 +488,78 @@
         }
     }
 
+    function renderDetailProdukAksi() {
+        if (!produkDetailAktif || !btnDetailTambah || !detailAturJumlah || !detailJumlahItem) {
+            return;
+        }
+        const item = keranjang.find(function (k) {
+            return k.nama === produkDetailAktif.nama;
+        });
+        const qty = item ? item.jumlah : 0;
+
+        if (qty > 0) {
+            btnDetailTambah.classList.add("sembunyi");
+            detailAturJumlah.classList.remove("sembunyi");
+            detailJumlahItem.textContent = qty;
+        } else {
+            btnDetailTambah.classList.remove("sembunyi");
+            detailAturJumlah.classList.add("sembunyi");
+            detailJumlahItem.textContent = "0";
+        }
+    }
+
+    function bukaDetailProduk(box) {
+        if (!panelDetailProduk) {
+            return;
+        }
+        const nama = box.dataset.nama;
+        const harga = Number(box.dataset.harga || 0);
+        const imgEl = box.querySelector("img");
+        const gambar = imgEl ? imgEl.getAttribute("src") : "";
+        const parentList = box.closest(".listproduk");
+        const kat = parentList ? parentList.dataset.kategori : "";
+
+        produkDetailAktif = {
+            nama: nama,
+            harga: harga,
+            gambar: gambar,
+            kategori: kat
+        };
+
+        if (detailGambarProduk) {
+            detailGambarProduk.src = gambar;
+            detailGambarProduk.alt = nama;
+        }
+        if (detailKategoriProduk) {
+            detailKategoriProduk.textContent = labelKategori[kat] || "Produk";
+        }
+        if (detailNamaProduk) {
+            detailNamaProduk.textContent = nama;
+        }
+        if (detailHargaProduk) {
+            detailHargaProduk.textContent = formatRupiah(harga);
+        }
+        if (detailDeskripsiProduk) {
+            detailDeskripsiProduk.textContent =
+                deskripsiProduk[nama] || "Produk bakery segar pilihan dari K1 Bakery.";
+        }
+
+        renderDetailProdukAksi();
+        panelDetailProduk.classList.remove("sembunyi");
+    }
+
+    function tutupDetailProduk() {
+        if (panelDetailProduk) {
+            panelDetailProduk.classList.add("sembunyi");
+        }
+    }
+
     function renderSemua() {
         const ringkasan = hitungRingkasan();
         renderKartuProduk();
         renderBarDanTombol(ringkasan);
         renderDaftarKeranjang(ringkasan);
+        renderDetailProdukAksi();
     }
 
     function bukaPanel() {
@@ -455,10 +591,16 @@
         const imgEl = box.querySelector("img");
         const gambar = imgEl ? imgEl.getAttribute("src") : "";
 
+        const linkProduk = box.querySelector(".linkproduk");
         const btnTambah = box.querySelector(".btn-tambah");
         const btnPlus = box.querySelector(".btn-plus");
         const btnKurang = box.querySelector(".btn-kurang");
 
+        if (linkProduk) {
+            linkProduk.addEventListener("click", function () {
+                bukaDetailProduk(box);
+            });
+        }
         if (btnTambah) {
             btnTambah.addEventListener("click", function () {
                 ubahJumlah(nama, harga, gambar, 1);
@@ -475,6 +617,38 @@
             });
         }
     });
+
+    if (btnDetailTambah) {
+        btnDetailTambah.addEventListener("click", function () {
+            if (produkDetailAktif) {
+                ubahJumlah(produkDetailAktif.nama, produkDetailAktif.harga, produkDetailAktif.gambar, 1);
+            }
+        });
+    }
+    if (btnDetailPlus) {
+        btnDetailPlus.addEventListener("click", function () {
+            if (produkDetailAktif) {
+                ubahJumlah(produkDetailAktif.nama, produkDetailAktif.harga, produkDetailAktif.gambar, 1);
+            }
+        });
+    }
+    if (btnDetailKurang) {
+        btnDetailKurang.addEventListener("click", function () {
+            if (produkDetailAktif) {
+                ubahJumlah(produkDetailAktif.nama, produkDetailAktif.harga, produkDetailAktif.gambar, -1);
+            }
+        });
+    }
+    if (btnTutupDetail) {
+        btnTutupDetail.addEventListener("click", tutupDetailProduk);
+    }
+    if (panelDetailProduk) {
+        panelDetailProduk.addEventListener("click", function (e) {
+            if (e.target === panelDetailProduk) {
+                tutupDetailProduk();
+            }
+        });
+    }
 
     if (btnBukaKeranjang) {
         btnBukaKeranjang.addEventListener("click", bukaPanel);

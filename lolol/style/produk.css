@@ -756,8 +756,72 @@ body {
     cursor: default;
 }
 
+.linkproduk {
+    cursor: pointer;
+}
+
+.kotak-detail-produk {
+    background-color: beige;
+    color: #3E2723;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 3px solid gold;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.isi-detail-produk {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.isi-detail-produk img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border: 1px solid #3E2723;
+    display: block;
+}
+
+.label-kategori-detail {
+    display: inline-block;
+    background-color: gold;
+    color: #3E2723;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+}
+
+.info-detail-produk h4 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.harga-detail-produk {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #5D1A1A;
+}
+
+.teks-detail-produk {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.aksi-detail-produk {
+    max-width: 220px;
+}
+
 @media (max-width: 768px) {
-    .grid-keranjang {
+    .grid-keranjang,
+    .isi-detail-produk {
         grid-template-columns: 1fr;
     }
 
