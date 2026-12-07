@@ -144,7 +144,19 @@ nav a:hover{
 
 .urutkan {
     max-width: 1100px;
-    margin: 50px auto 0;
+    margin: 40px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.urutkan h2 {
+    margin: 0;
+    color: gold;
+    font-size: 36px;
+    font-weight: 500;
 }
 
 .sortby {

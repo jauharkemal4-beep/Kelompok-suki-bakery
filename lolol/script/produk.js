@@ -1,11 +1,13 @@
-console.log("produk.js jalan");
-
 const tombol = document.querySelectorAll(".kategori button");
 const produk = document.querySelectorAll(".listproduk");
+const judulKategori = document.getElementById("judul-kategori");
 
 function pilihKategori(nama) {
     tombol.forEach(function (btn) {
         btn.classList.toggle("aktif", btn.dataset.filter === nama);
+        if (btn.dataset.filter == nama) {
+            judulKategori.textContent = btn.textContent;
+        }
     });
 
     produk.forEach(function (p) {
