@@ -8,6 +8,7 @@
     const ONGKIR_ANTAR = 10000;
 
     const tombolKategori = document.querySelectorAll(".kategori button");
+    const judulKategori = document.getElementById("judul-kategori");
     const selectUrut = document.getElementById("urut");
     const semuaBoxProduk = document.querySelectorAll(".boxproduk");
 
@@ -155,31 +156,28 @@
     function terapkanKategori(filter) {
         kategoriAktif = filter;
         tombolKategori.forEach(function (btn) {
-            if (btn.dataset.filter === kategoriAktif) {
-                btn.classList.add("aktif");
-            } else {
-                btn.classList.remove("aktif");
+            const aktif = btn.dataset.filter === kategoriAktif;
+            btn.classList.toggle("aktif", aktif);
+            if (aktif && judulKategori) {
+                judulKategori.textContent = btn.textContent;
             }
         });
 
         listProduk.forEach(function (list) {
-            if (!kategoriAktif || list.dataset.kategori === kategoriAktif) {
-                list.classList.remove("sembunyi");
-            } else {
-                list.classList.add("sembunyi");
-            }
+            list.classList.toggle("sembunyi", list.dataset.kategori !== kategoriAktif);
         });
     }
 
     tombolKategori.forEach(function (btn) {
         btn.addEventListener("click", function () {
             const filter = btn.dataset.filter;
-            if (kategoriAktif === filter) {
-                terapkanKategori("");
-            } else {
-                terapkanKategori(filter);
-            }
+            terapkanKategori(filter);
+            history.pushState(null, "", "?kategori=" + filter);
         });
+    });
+
+    window.addEventListener("popstate", function () {
+        cekParameterKategori();
     });
 
     if (selectUrut) {
@@ -205,14 +203,10 @@
     function cekParameterKategori() {
         const params = new URLSearchParams(window.location.search);
         const kat = (params.get("kategori") || "").trim().toLowerCase();
-        if (kat) {
-            const cocok = Array.from(tombolKategori).some(function (btn) {
-                return btn.dataset.filter === kat;
-            });
-            if (cocok) {
-                terapkanKategori(kat);
-            }
-        }
+        const cocok = Array.from(tombolKategori).some(function (btn) {
+            return btn.dataset.filter === kat;
+        });
+        terapkanKategori(cocok ? kat : "roti");
     }
 
     function ubahJumlah(nama, harga, gambar, delta) {
