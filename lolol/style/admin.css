@@ -1,0 +1,65 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #363737;
+    margin: 0;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background-color: gold;
+    width: 300px;
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.judul {
+    display: block;
+    color: #363737;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+p {
+    margin: 14px 0 4px 0;
+    font-size: 14px;
+}
+
+input[type="text"], input[type="password"], select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #363737;
+    background-color: beige;
+    font-size: 13px;
+}
+
+input[type="submit"], input[type="reset"] {
+    background-color: #363737;
+    color: beige;
+    border: none;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    margin: 18px auto 0;
+}
+
+input[type="submit"]:hover, input[type="reset"]:hover {
+    background-color: beige;
+    color: #363737;
+}
+
+.tombol {
+    text-align: center;
+}
+
+.tombol input[type="submit"], .tombol input[type="reset"] {
+    display: inline-block;
+    margin: 18px 4px 0;
+}
