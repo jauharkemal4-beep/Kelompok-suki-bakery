@@ -142,16 +142,6 @@ nav a:hover{
     display: none;
 }
 
-.urutkan {
-    max-width: 1100px;
-    margin: 40px auto 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
 .urutkan h2 {
     margin: 0;
     color: gold;
