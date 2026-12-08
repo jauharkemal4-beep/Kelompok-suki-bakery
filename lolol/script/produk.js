@@ -57,3 +57,37 @@ function urutkan(arah) {
 pilihUrut.addEventListener("change", function () {
     urutkan(pilihUrut.value);
 });
+
+const modal = document.getElementById("modal");
+const modalGambar = document.getElementById("modal-gambar");
+const modalNama = document.getElementById("modal-nama");
+const modalDeskripsi = document.getElementById("modal-deskripsi");
+
+if (modal) {
+    document.querySelectorAll(".boxproduk").forEach(function (kotak) {
+        kotak.addEventListener("click", function () {
+            const gambar = kotak.querySelector("img");
+            const nama = kotak.dataset.nama || kotak.querySelector("p").textContent;
+
+            modalGambar.src = gambar.src;
+            modalGambar.alt = nama;
+            modalNama.textContent = nama;
+            modalDeskripsi.textContent = kotak.dataset.deskripsi || "";
+            modal.classList.add("buka");
+        });
+    });
+
+    function tutupModal() { modal.classList.remove("buka"); }
+
+    document.getElementById("modal-tutup").addEventListener("click", tutupModal);
+
+    // klik area gelap di luar kotak putih juga menutup
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) tutupModal();
+    });
+
+    // tombol Esc juga menutup
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") tutupModal();
+    });
+}

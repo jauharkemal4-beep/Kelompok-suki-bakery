@@ -45,16 +45,16 @@
             </select>
         </div>
         <div class="listproduk" data-kategori="roti">
-            <div class="boxproduk" >
+            <div class="boxproduk" data-nama="Roti Abon" data-deskripsi="Roti dengan toping Abon Sapi">
                 <a class="linkproduk">
                     <img src="images/abon.jpg">
-                    <p>roti abon</p> 
+                    <p>ROTI ABON</p> 
                 </a> 
             </div>
-            <div class="boxproduk">
+            <div class="boxproduk"data-nama="Roti Sosis Pedas" data-deskripsi="Roti dengan isian Sosis Pedas">
                 <a class="linkproduk">
                     <img src="images/sosispedes.jpg">
-                    <p>roti sosis pedas</p> 
+                    <p>ROTI SOSIS PEDAS</p> 
                 </a> 
             </div>
             <div class="boxproduk">
@@ -318,6 +318,17 @@
                 </a> 
             </div>
         </div>
+        <div id="modal" class="modal">
+            <div class="modal-isi">
+                <button type="button" id="modal-tutup" class="modal-tutup" aria-label="Tutup">&times;</button>
+                <div class="modal-bingkai">
+                    <img id="modal-gambar" src="" alt="">
+                    <div class="modal-teks">
+                        <h2 id="modal-nama"></h2>
+                        <p id="modal-deskripsi"></p>
+                    </div>
+                </div>
+            </div>
         </div>
         <script src="script/navbar.js"></script>
         <script src="script/produk.js"></script>
