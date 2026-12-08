@@ -19,18 +19,20 @@
                 <a href="belanja.html">SHOP NOW</a> 
             </nav>
             <div class="sosmed-header">
+                <button type="button" id="btnBukaKeranjang" class="keranjang-sosmed" aria-label="Keranjang">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span id="jumlahKeranjangAtas" class="badge-keranjang">0</span>
+                </button>
                 <a href="https://www.facebook.com/share/19vpgTtSg8/" target="_blank">
                     <img src="images/facebook.png" alt="Facebook">
-                 </a>
+                </a>
                 <a href="https://www.instagram.com/k1_cakeandbakeryshop?jplx=eDhzb2oxbHJ1NDU3" target="_blank">
                     <img src="images/instagram.png" alt="Instagram">
                 </a>
             </div>
         </header>
-        <div class="judul">
-            <hr>
-            <h5>Produk kami</h5>
-        </div>
         <div class="kategori">
             <button data-filter="roti">Roti</button>
             <button data-filter="kue">Kue</button>
@@ -38,13 +40,7 @@
             <button data-filter="jajanan">Jajanan Tradisional</button>
         </div>
         <div class="urutkan">
-            <select id="urut" class="sortby">
-                <option value="az">Name (A-Z)</option>
-                <option value="za">Name (Z-A)</option>
-            </select>
-            <button type="button" id="btnBukaKeranjang" class="tombol-keranjang-atas">
-                Keranjang (<span id="jumlahKeranjangAtas">0</span>)
-            </button>
+            <h2 id="judul-kategori">Roti</h2>
         </div>
         <div class="listproduk" data-kategori="roti">
             <div class="boxproduk" data-nama="roti abon" data-harga="12000">

@@ -240,3 +240,60 @@ nav a:hover{
         display: flex;
     }
 }
+.boxproduk { cursor: pointer; }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.modal.buka { display: flex; }
+
+.modal-isi {
+    position: relative;
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 50px 25px 25px;
+}
+
+.modal-tutup {
+    position: absolute;
+    top: 8px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 40px;
+    line-height: 1;
+    color: #5D1A1A;
+    cursor: pointer;
+}
+
+.modal-bingkai {
+    border: 2px solid #5D1A1A;
+    padding: 25px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.modal-bingkai img {
+    width: 45%;
+    max-width: 380px;
+    object-fit: cover;
+}
+
+.modal-teks h2 { color: #5D1A1A; font-size: 34px; margin: 0 0 15px; }
+.modal-teks p  { color: #222; font-size: 18px; margin: 0; }
+
+@media (max-width: 768px) {
+    .modal-bingkai { flex-direction: column; }
+    .modal-bingkai img { width: 100%; max-width: none; }
+}
