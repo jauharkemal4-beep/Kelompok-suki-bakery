@@ -10,7 +10,6 @@
     const tombolKategori = document.querySelectorAll(".kategori button");
     const judulKategori = document.getElementById("judul-kategori");
     const selectUrut = document.getElementById("urut");
-    const judulKategori = document.getElementById("judul-kategori");
     const semuaBoxProduk = document.querySelectorAll(".boxproduk");
 
     const btnBukaKeranjang = document.getElementById("btnBukaKeranjang");
@@ -159,8 +158,8 @@
         tombolKategori.forEach(function (btn) {
             const aktif = btn.dataset.filter === kategoriAktif;
             btn.classList.toggle("aktif", aktif);
-            if (judulKategori) {
-        judulKategori.textContent = "Semua Produk";
+            if (aktif && judulKategori) {
+                judulKategori.textContent = btn.textContent;
             }
         });
 
@@ -168,26 +167,6 @@
             list.classList.toggle("sembunyi", list.dataset.kategori !== kategoriAktif);
         });
     }
-
-    tombolKategori.forEach(function (btn) {
-        if (btn.dataset.filter === kategoriAktif) {
-            btn.classList.add("aktif");
-            if (judulKategori) {
-                judulKategori.textContent = btn.textContent;
-            }
-        } else {
-            btn.classList.remove("aktif");
-        }
-    });
-
-    listProduk.forEach(function (list) {
-        if (!kategoriAktif || list.dataset.kategori === kategoriAktif) {
-            list.classList.remove("sembunyi");
-        } else {
-            list.classList.add("sembunyi");
-        }
-    });
-}
 
     tombolKategori.forEach(function (btn) {
         btn.addEventListener("click", function () {
