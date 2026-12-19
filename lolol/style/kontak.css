@@ -50,10 +50,6 @@ nav a {
     text-decoration: none;
 }
 
-nav a:hover{
-    color: gold;
-}
-
 .about-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
