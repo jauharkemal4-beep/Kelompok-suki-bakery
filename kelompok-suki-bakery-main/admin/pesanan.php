@@ -1,16 +1,60 @@
 <?php
 require_once "../config/koneksi.php";
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// ubah status pesanan
+$pesanError = "";
+
 if (isset($_POST['ubah_status'])) {
     $id = (int) $_POST['id_pesanan'];
-    $status = mysqli_real_escape_string($conn, $_POST['status']);
-    mysqli_query($conn, "UPDATE pesanan SET status='$status' WHERE id_pesanan=$id");
-    header("Location: pesanan.php");
-    exit;
-}
+    $statusBaru = $_POST['status'] ?? '';
+    $statusAktif = ['baru', 'diproses', 'siap'];
 
-// ambil pilihan status langsung dari database
+    try {
+        $conn->begin_transaction();
+
+        $q = $conn->prepare("SELECT status FROM pesanan WHERE id_pesanan = ? FOR UPDATE");
+        $q->bind_param('i', $id);
+        $q->execute();
+        $lama = $q->get_result()->fetch_assoc();
+
+        $kolomSt = mysqli_fetch_assoc(mysqli_query($conn, "SHOW COLUMNS FROM pesanan LIKE 'status'"));
+        preg_match_all("/'([^']+)'/", $kolomSt['Type'], $cc);
+
+        if ($lama && in_array($statusBaru, $cc[1], true) && $statusBaru !== $lama['status']) {
+            $statusLama = $lama['status'];
+
+            if ($statusBaru === 'dibatalkan' && in_array($statusLama, $statusAktif, true)) {
+                $u = $conn->prepare("UPDATE produk p JOIN detail_pesanan d ON d.id_produk = p.id_produk
+                                    SET p.stok = p.stok + d.jumlah WHERE d.id_pesanan = ?");
+                $u->bind_param('i', $id);
+                $u->execute();
+            } elseif ($statusLama === 'dibatalkan') {
+                $cek = $conn->prepare("SELECT COUNT(*) FROM detail_pesanan d JOIN produk p ON p.id_produk = d.id_produk
+                                    WHERE d.id_pesanan = ? AND p.stok < d.jumlah");
+                $cek->bind_param('i', $id);
+                $cek->execute();
+                if ((int)$cek->get_result()->fetch_row()[0] > 0) {
+                    throw new Exception("Stok tidak cukup untuk mengaktifkan lagi pesanan ini.");
+                }
+                $u = $conn->prepare("UPDATE produk p JOIN detail_pesanan d ON d.id_produk = p.id_produk
+                                    SET p.stok = p.stok - d.jumlah WHERE d.id_pesanan = ?");
+                $u->bind_param('i', $id);
+                $u->execute();
+            }
+
+            $s = $conn->prepare("UPDATE pesanan SET status = ? WHERE id_pesanan = ?");
+            $s->bind_param('si', $statusBaru, $id);
+            $s->execute();
+        }
+
+        $conn->commit();
+        header("Location: pesanan.php");
+        exit;
+    } catch (Throwable $e) {
+        try { $conn->rollback(); } catch (Throwable $x) {}
+        $pesanError = $e->getMessage();
+    }
+}
 $kolom = mysqli_fetch_assoc(mysqli_query($conn, "SHOW COLUMNS FROM pesanan LIKE 'status'"));
 preg_match_all("/'([^']+)'/", $kolom['Type'], $cocok);
 $daftarStatus = $cocok[1];
@@ -56,7 +100,9 @@ select, button { padding: 6px; }
 
 <div class="main">
     <h1>Data Pesanan</h1>
-
+    <?php if ($pesanError) { ?>
+        <p style="color:#ff6b6b;margin-bottom:15px;"><?= htmlspecialchars($pesanError) ?></p>
+    <?php } ?>
     <div class="section">
         <table>
             <thead>
@@ -68,11 +114,12 @@ select, button { padding: 6px; }
                     <th>Total</th>
                     <th>Bayar</th>
                     <th>Status</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
             <?php if (mysqli_num_rows($data) == 0) { ?>
-                <tr><td colspan="7">Belum ada pesanan</td></tr>
+                <tr><td colspan="8">Belum ada pesanan</td></tr>
             <?php } ?>
 
             <?php while ($row = mysqli_fetch_assoc($data)) { ?>
@@ -92,6 +139,12 @@ select, button { padding: 6px; }
                                 <?php } ?>
                             </select>
                             <button type="submit" name="ubah_status">Simpan</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" action="hapus_pesanan.php" onsubmit="return confirm('Hapus pesanan ini?');">
+                        <input type="hidden" name="id_pesanan" value="<?= (int)$row['id_pesanan'] ?>">
+                        <button type="submit">Hapus</button>
                         </form>
                     </td>
                 </tr>

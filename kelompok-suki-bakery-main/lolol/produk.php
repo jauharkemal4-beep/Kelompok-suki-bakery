@@ -1,4 +1,4 @@
-<?php require_once 'ambil_produk.php'; ?>
+<?php require_once __DIR__ . '/ambil_produk.php'; ?>
 <?php /** @var array $produkPerKategori */ ?>
 <!DOCTYPE html>
 <html>

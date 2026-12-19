@@ -64,7 +64,6 @@
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(keranjang));
         } catch (e) {
-            // Abaikan jika penyimpanan lokal tidak tersedia
         }
     }
 
@@ -527,6 +526,78 @@
         metodeBayarSelect.addEventListener("change", renderInfoPembayaran);
     }
 
+        function kirimPesanan(data) {
+        return fetch("simpan_pesanan.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        }).then(function (res) {
+            return res.json().catch(function () {
+                throw new Error("Server tidak merespons dengan benar.");
+            });
+        }).then(function (hasil) {
+            if (!hasil.ok) {
+                throw new Error(hasil.pesan || "Pesanan gagal disimpan.");
+            }
+            return hasil;
+        });
+    }
+
+    function tampilkanStruk(hasil, info) {
+        detailStruk.innerHTML = "";
+
+        const infoBaris = [
+            "No. Pesanan: " + hasil.kode,
+            "Nama Pemesan: " + info.nama,
+            "No. HP / WhatsApp: " + info.hp,
+            "Pengiriman: " + (info.kirim === "antar" ? "Kirim ke Alamat (" + info.alamat + ")" : "Ambil di Toko"),
+            "Pembayaran: " + info.metodeBayar
+        ];
+        if (info.catatan) {
+            infoBaris.push("Catatan: " + info.catatan);
+        }
+
+        infoBaris.forEach(function (teks) {
+            const p = document.createElement("p");
+            p.textContent = teks;
+            detailStruk.appendChild(p);
+        });
+
+        const statusP = document.createElement("p");
+        const statusStrong = document.createElement("strong");
+        if (info.metodeBayar === "Transfer Bank") {
+            statusStrong.textContent = "Status: Menunggu Transfer Bank (BCA 1234567890 a.n. K1 Bakery)";
+        } else {
+            statusStrong.textContent = "Status: Pesanan Diproses (COD)";
+        }
+        statusP.appendChild(statusStrong);
+        detailStruk.appendChild(statusP);
+
+        const daftarUl = document.createElement("ul");
+        keranjang.forEach(function (item) {
+            const li = document.createElement("li");
+            li.textContent = item.nama + " x " + item.jumlah + " = " + formatRupiah(item.harga * item.jumlah);
+            daftarUl.appendChild(li);
+        });
+        detailStruk.appendChild(daftarUl);
+
+        const totalP = document.createElement("p");
+        const totalStrong = document.createElement("strong");
+        totalStrong.textContent =
+            "Total Bayar: " +
+            formatRupiah(hasil.total) +
+            (hasil.ongkir > 0 ? " (termasuk ongkir " + formatRupiah(hasil.ongkir) + ")" : " (Gratis Ongkir)");
+        totalP.appendChild(totalStrong);
+        detailStruk.appendChild(totalP);
+
+        keranjang = [];
+        simpanKeranjang();
+        renderSemua();
+
+        isiKeranjangPanel.classList.add("sembunyi");
+        strukOrder.classList.remove("sembunyi");
+    }
+
     if (formOrder) {
         formOrder.addEventListener("submit", function (e) {
             e.preventDefault();
@@ -551,102 +622,38 @@
 
             pesanOrderError.classList.add("sembunyi");
 
-            const ringkasan = hitungRingkasan();
-            const nomorOrder = "K1-" + Math.floor(100000 + Math.random() * 900000);
-
-            detailStruk.innerHTML = "";
-
-            const infoBaris = [
-                "No. Pesanan: " + nomorOrder,
-                "Nama Pemesan: " + nama,
-                "No. HP / WhatsApp: " + hp,
-                "Pengiriman: " + (metodeKirim === "antar" ? "Kirim ke Alamat (" + alamat + ")" : "Ambil di Toko"),
-                "Pembayaran: " + metodeBayar
-            ];
-            if (catatan) {
-                infoBaris.push("Catatan: " + catatan);
+            const btnPesan = document.getElementById("btnPesanSekarang");
+            if (btnPesan) {
+                btnPesan.disabled = true;
+                btnPesan.textContent = "Memproses...";
             }
 
-            infoBaris.forEach(function (teks) {
-                const p = document.createElement("p");
-                p.textContent = teks;
-                detailStruk.appendChild(p);
-            });
+            const info = { nama: nama, hp: hp, alamat: alamat, catatan: catatan, metodeBayar: metodeBayar, kirim: metodeKirim };
 
-            const statusP = document.createElement("p");
-            const statusStrong = document.createElement("strong");
-            if (metodeBayar === "QRIS") {
-                statusStrong.textContent = "Status: Menunggu Pembayaran QRIS";
-            } else if (metodeBayar === "Transfer Bank") {
-                statusStrong.textContent = "Status: Menunggu Transfer Bank (BCA 1234567890 a.n. K1 Bakery)";
-            } else {
-                statusStrong.textContent = "Status: Pesanan Diproses (COD)";
-            }
-            statusP.appendChild(statusStrong);
-            detailStruk.appendChild(statusP);
-
-            const daftarUl = document.createElement("ul");
-            keranjang.forEach(function (item) {
-                const li = document.createElement("li");
-                li.textContent = item.nama + " x " + item.jumlah + " = " + formatRupiah(item.harga * item.jumlah);
-                daftarUl.appendChild(li);
-            });
-            detailStruk.appendChild(daftarUl);
-
-            const totalP = document.createElement("p");
-            const totalStrong = document.createElement("strong");
-            totalStrong.textContent =
-                "Total Bayar: " +
-                formatRupiah(ringkasan.total) +
-                (ringkasan.ongkir > 0 ? " (termasuk ongkir " + formatRupiah(ringkasan.ongkir) + ")" : " (Gratis Ongkir)");
-            totalP.appendChild(totalStrong);
-            detailStruk.appendChild(totalP);
-
-            if (areaQrisStruk) {
-                areaQrisStruk.innerHTML = "";
-                if (metodeBayar === "QRIS") {
-                    const qrisJudul = document.createElement("p");
-                    qrisJudul.className = "qris-judul";
-                    qrisJudul.textContent = "Scan QRIS untuk Membayar";
-
-                    const qrisMerchant = document.createElement("p");
-                    qrisMerchant.className = "qris-merchant";
-                    qrisMerchant.textContent = "K1 Bakery - NMID: ID1020304050607";
-
-                    const qrisNominal = document.createElement("p");
-                    qrisNominal.className = "qris-nominal";
-                    qrisNominal.textContent = "Nominal: " + formatRupiah(ringkasan.total);
-
-                    const btnSudahBayar = document.createElement("button");
-                    btnSudahBayar.type = "button";
-                    btnSudahBayar.className = "btn-konfirmasi-bayar";
-                    btnSudahBayar.textContent = "Saya Sudah Bayar";
-                    btnSudahBayar.addEventListener("click", function () {
-                        statusStrong.textContent = "Status: Pembayaran QRIS Dikonfirmasi";
-                        btnSudahBayar.textContent = "Pembayaran Diterima";
-                        btnSudahBayar.disabled = true;
-                    });
-
-                    areaQrisStruk.appendChild(qrisJudul);
-                    areaQrisStruk.appendChild(qrisMerchant);
-                    areaQrisStruk.appendChild(buatSvgQris("qris-svg-besar"));
-                    areaQrisStruk.appendChild(qrisNominal);
-                    areaQrisStruk.appendChild(btnSudahBayar);
-                    areaQrisStruk.classList.remove("sembunyi");
-                } else {
-                    areaQrisStruk.classList.add("sembunyi");
+            kirimPesanan({
+                nama: nama,
+                hp: hp,
+                alamat: alamat,
+                catatan: catatan,
+                kirim: metodeKirim,
+                bayar: metodeBayar,
+                items: keranjang.map(function (item) {
+                    return { nama: item.nama, jumlah: item.jumlah };
+                })
+            }).then(function (hasil) {
+                tampilkanStruk(hasil, info);
+            }).catch(function (err) {
+                pesanOrderError.textContent = err.message || "Pesanan gagal dikirim. Coba lagi.";
+                pesanOrderError.classList.remove("sembunyi");
+            }).then(function () {
+                if (btnPesan) {
+                    btnPesan.disabled = false;
+                    btnPesan.textContent = "Pesan Sekarang";
                 }
-            }
-
-            keranjang = [];
-            simpanKeranjang();
-            renderSemua();
-
-            isiKeranjangPanel.classList.add("sembunyi");
-            strukOrder.classList.remove("sembunyi");
+            });
         });
     }
-
+    
     if (btnBelanjaLagi) {
         btnBelanjaLagi.addEventListener("click", function () {
             if (formOrder) {

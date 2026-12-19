@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../kelompok-suki-bakery-main/config/koneksi.php';
+require_once __DIR__ . '/../config/koneksi.php';
 
 function h($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); }
 
