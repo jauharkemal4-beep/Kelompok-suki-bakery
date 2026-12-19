@@ -172,7 +172,6 @@ nav a:hover{
 .sortby:focus { outline: none; }
 .sortby option { color: #3E2723; }
 
-/* ===== Hamburger ===== */
 .hamburger {
     display: none;
     background: none;
