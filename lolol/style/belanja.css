@@ -52,6 +52,28 @@ nav a:hover{
     color: #5D1A1A;
 }
 
+.judul {
+    display: flex;
+    align-items: center;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.judul hr {
+    width: 50px;
+    height: 0;
+    border: 1px solid gold;
+    margin: 0;
+}
+
+.judul h5{
+    margin-left: 20px;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: gold;
+    font-weight: 500;
+}
 
 .kategori {
     display: flex;

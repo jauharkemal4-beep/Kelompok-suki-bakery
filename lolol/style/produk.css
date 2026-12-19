@@ -255,7 +255,7 @@ nav a:hover{
 
 .modal-isi {
     position: relative;
-    background: white;
+    background: #363737;
     width: 100%;
     max-width: 900px;
     max-height: 90vh;
@@ -271,12 +271,12 @@ nav a:hover{
     border: none;
     font-size: 40px;
     line-height: 1;
-    color: #5D1A1A;
+    color: gold;
     cursor: pointer;
 }
 
 .modal-bingkai {
-    border: 2px solid #5D1A1A;
+    border: 2px solid gold;
     padding: 25px;
     display: flex;
     gap: 30px;
@@ -289,8 +289,8 @@ nav a:hover{
     object-fit: cover;
 }
 
-.modal-teks h2 { color: #5D1A1A; font-size: 34px; margin: 0 0 15px; }
-.modal-teks p  { color: #222; font-size: 18px; margin: 0; }
+.modal-teks h2 { color: beige; font-size: 34px; margin: 0 0 15px; }
+.modal-teks p  { color: beige; font-size: 18px; margin: 0; }
 
 @media (max-width: 768px) {
     .modal-bingkai { flex-direction: column; }
