@@ -1,4 +1,5 @@
 <?php
+require_once 'cek_login.php';
 require_once "../config/koneksi.php";
 
 $data = mysqli_query($conn, "

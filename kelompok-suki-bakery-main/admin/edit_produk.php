@@ -1,4 +1,5 @@
 <?php
+require_once 'cek_login.php';
 require '../config/koneksi.php';
 require '_produk_fungsi.php';
 

@@ -19,5 +19,5 @@ if (ini_get("session.use_cookies")) {
 }
 
 
-header("Location: ../index.html");
+header("Location: login.php");
 exit;

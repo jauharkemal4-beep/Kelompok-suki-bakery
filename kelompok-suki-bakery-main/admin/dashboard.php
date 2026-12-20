@@ -1,4 +1,5 @@
-  <?php
+<?php
+require_once 'cek_login.php';
 require_once "../config/koneksi.php";
 $totalProduk = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM produk"))['total'];
 $totalPesanan = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM pesanan"))['total'];

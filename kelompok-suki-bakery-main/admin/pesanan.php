@@ -95,7 +95,7 @@ select, button { padding: 6px; }
     <a href="pesanan.php" class="active">Pesanan</a>
     <a href="pelanggan.php">Pelanggan</a>
     <p>LAINNYA</p>
-    <a href="login.php">Logout</a>
+    <a href="logout.php">Logout</a>
 </div>
 
 <div class="main">
