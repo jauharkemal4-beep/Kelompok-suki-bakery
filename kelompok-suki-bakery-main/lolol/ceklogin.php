@@ -9,7 +9,7 @@ $result = $conn->query($sql);
 if ($result->num_rows == 1) {
     $anggotaData = $result->fetch_assoc();
     $_SESSION['id'] = $anggotaData['id'];
-    header("Location: ../index.php"); // Halaman setelah login
+    header("Location: ../index.php");
     exit;
 } else {
     echo "<script>alert('Username atau Password salah!'); window.location='../login.php';</script>";
