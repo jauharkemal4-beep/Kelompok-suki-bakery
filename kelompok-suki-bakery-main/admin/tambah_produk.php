@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$error) {
         $slug = buat_slug($koneksi, $d['nama_produk']);
         $s = $koneksi->prepare("INSERT INTO produk (id_kategori,nama_produk,slug,deskripsi,harga,stok,gambar,tersedia) VALUES (?,?,?,?,?,?,?,?)");
-        $s->bind_param('isssdisii', $d['id_kategori'], $d['nama_produk'], $slug, $d['deskripsi'], $d['harga'], $d['stok'], $gambar, $d['tersedia'],);
+        $s->bind_param('isssdisi', $d['id_kategori'], $d['nama_produk'], $slug, $d['deskripsi'], $d['harga'], $d['stok'], $gambar, $d['tersedia'],);
         $s->execute();
         header('Location: produk.php?pesan=ditambahkan'); exit;
     }
