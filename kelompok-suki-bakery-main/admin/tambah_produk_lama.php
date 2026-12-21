@@ -95,7 +95,7 @@ input, textarea, select {
     background: #303030;
     color: white;
     border: 1px solid #555;
-    border-radius: 7px;
+    border-radius: 0px;
 }
 
 textarea {
@@ -110,7 +110,7 @@ button, .kembali {
     background: #ffcc33;
     color: #171717;
     border: none;
-    border-radius: 7px;
+    border-radius: 0px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;

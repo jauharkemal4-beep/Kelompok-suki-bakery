@@ -56,7 +56,6 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         margin-bottom: 9px;
         color: #ddd;
         text-decoration: none;
-        border-radius: 8px;
         transition: .3s;
     }
 
@@ -93,7 +92,6 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
     .admin {
         background: #292929;
         padding: 12px 20px;
-        border-radius: 8px;
     }
 
    
@@ -107,7 +105,6 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         background: #fff;
         color: #222;
         padding: 25px;
-        border-radius: 12px;
         border-bottom: 5px solid #ffcc33;
     }
 
@@ -125,7 +122,6 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         margin-top: 35px;
         background: #222;
         padding: 25px;
-        border-radius: 12px;
     }
 
     .section h2 {
