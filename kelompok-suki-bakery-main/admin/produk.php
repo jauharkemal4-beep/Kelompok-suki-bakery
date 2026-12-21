@@ -1,12 +1,12 @@
 <?php
-require '../config/koneksi.php';   // asumsi: variabel koneksi mysqli bernama $koneksi
+require '../config/koneksi.php';   
 require '_produk_fungsi.php';
 
 $kategori = ambil_kategori($koneksi);
 $pesan = $_GET['pesan'] ?? '';
 $gagal = '';
 
-// Hapus (via POST). File foto TIDAK dihapus karena dipakai web teman.
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_id'])) {
     $id = (int)$_POST['hapus_id'];
     try {

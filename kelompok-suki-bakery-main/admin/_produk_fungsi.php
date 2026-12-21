@@ -1,11 +1,8 @@
 <?php
-// ====== PENGATURAN (sesuaikan kalau perlu) ======
-// Folder foto produk milik web teman, dilihat dari folder admin.
 $folder_gambar = '../lolol/images/';
 
 function h($t){ return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); }
 
-// Hasil: [id_kategori => nama kategori], dibaca dari tabel kategori.
 function ambil_kategori($koneksi){
     $out = [];
     $hasil = $koneksi->query("SELECT * FROM kategori");
@@ -33,7 +30,7 @@ function buat_slug($koneksi, $nama){
     }
 }
 
-// Return [namaFile, pesanError]. Tanpa file => [null, null]
+
 function upload_gambar($file, $folder){
     if ($file['error'] === UPLOAD_ERR_NO_FILE) return [null, null];
     if ($file['error'] !== UPLOAD_ERR_OK) return [null, 'Upload foto gagal.'];

@@ -27,7 +27,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         color: #fff;
     }
 
-    /* SIDEBAR */
+    
     .sidebar {
         width: 245px;
         height: 100vh;
@@ -67,7 +67,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         font-weight: bold;
     }
 
-    /* MAIN */
+    
     .main {
         margin-left: 245px;
         padding: 35px;
@@ -96,7 +96,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         border-radius: 8px;
     }
 
-    /* STATISTICS */
+   
     .cards {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -120,7 +120,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         font-size: 30px;
     }
 
-    /* TABLE */
+    
     .section {
         margin-top: 35px;
         background: #222;
@@ -178,7 +178,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
 
     <body>
 
-    <!-- SIDEBAR -->
+    
     <div class="sidebar">
 
         <div class="logo">K1 Bakery.</div>
@@ -207,7 +207,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
 
     </div>
 
-    <!-- CONTENT -->
+    
     <div class="main">
 
         <div class="header">
@@ -240,7 +240,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
 
 </div>
 
-        <!-- PESANAN -->
+        
         <div class="section">
 
             <h2>Pesanan Terbaru</h2>

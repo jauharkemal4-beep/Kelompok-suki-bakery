@@ -1,31 +1,9 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Dec 19, 2026 at 08:40 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `toko_roti`
---
-
--- --------------------------------------------------------
-
---
--- Table structure for table `admin`
---
 
 CREATE TABLE `admin` (
   `id_admin` int(10) UNSIGNED NOT NULL,
@@ -38,18 +16,12 @@ CREATE TABLE `admin` (
   `dibuat_pada` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `admin`
---
+
 
 INSERT INTO `admin` (`id_admin`, `username`, `password`, `nama_lengkap`, `email`, `aktif`, `terakhir_login`, `dibuat_pada`) VALUES
 (1, 'admin', 'sukibakery', 'Administrator', 'admin@tokoroti.test', 1, NULL, '2026-12-08 03:56:45');
 
--- --------------------------------------------------------
 
---
--- Table structure for table `detail_pesanan`
---
 
 CREATE TABLE `detail_pesanan` (
   `id_detail` int(10) UNSIGNED NOT NULL,
@@ -61,11 +33,9 @@ CREATE TABLE `detail_pesanan` (
   `subtotal` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
 
---
--- Table structure for table `kategori`
---
+
+
 
 CREATE TABLE `kategori` (
   `id_kategori` int(10) UNSIGNED NOT NULL,
@@ -74,9 +44,7 @@ CREATE TABLE `kategori` (
   `deskripsi` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `kategori`
---
+
 
 INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `slug`, `deskripsi`) VALUES
 (6, 'Roti', 'roti', NULL),
@@ -84,11 +52,7 @@ INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `slug`, `deskripsi`) VAL
 (8, 'Pastry', 'pastry', NULL),
 (9, 'Jajanan Tradisional', 'jajanan-tradisional', NULL);
 
--- --------------------------------------------------------
 
---
--- Table structure for table `pesanan`
---
 
 CREATE TABLE `pesanan` (
   `id_pesanan` int(10) UNSIGNED NOT NULL,
@@ -107,11 +71,7 @@ CREATE TABLE `pesanan` (
   `diubah_pada` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
 
---
--- Table structure for table `produk`
---
 
 CREATE TABLE `produk` (
   `id_produk` int(10) UNSIGNED NOT NULL,
@@ -128,9 +88,6 @@ CREATE TABLE `produk` (
   `diubah_pada` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `produk`
---
 
 INSERT INTO `produk` (`id_produk`, `id_kategori`, `nama_produk`, `slug`, `deskripsi`, `harga`, `stok`, `gambar`, `tersedia`, `unggulan`, `dibuat_pada`, `diubah_pada`) VALUES
 (1, 6, 'roti abon', 'roti-abon', NULL, 12000.00, 50, 'images/abon.jpg', 1, 0, '2026-12-18 13:34:58', '2026-12-18 13:34:58'),
@@ -179,97 +136,58 @@ INSERT INTO `produk` (`id_produk`, `id_kategori`, `nama_produk`, `slug`, `deskri
 (44, 9, 'Risol', 'risol', NULL, 6000.00, 50, 'images/jajananrisol.jpg', 1, 0, '2026-12-18 13:34:59', '2026-12-18 13:34:59'),
 (45, 9, 'Sosis Solo', 'sosis-solo', NULL, 7000.00, 50, 'images/jajanansosissolo.jpg', 1, 0, '2026-12-18 13:34:59', '2026-12-18 13:34:59');
 
---
--- Indexes for dumped tables
---
 
---
--- Indexes for table `admin`
---
 ALTER TABLE `admin`
   ADD PRIMARY KEY (`id_admin`),
   ADD UNIQUE KEY `uk_admin_username` (`username`);
 
---
--- Indexes for table `detail_pesanan`
---
+
 ALTER TABLE `detail_pesanan`
   ADD PRIMARY KEY (`id_detail`),
   ADD KEY `idx_detail_pesanan` (`id_pesanan`),
   ADD KEY `idx_detail_produk` (`id_produk`);
 
---
--- Indexes for table `kategori`
---
 ALTER TABLE `kategori`
   ADD PRIMARY KEY (`id_kategori`),
   ADD UNIQUE KEY `uk_kategori_slug` (`slug`);
 
---
--- Indexes for table `pesanan`
---
 ALTER TABLE `pesanan`
   ADD PRIMARY KEY (`id_pesanan`),
   ADD UNIQUE KEY `uk_pesanan_kode` (`kode_pesanan`),
   ADD KEY `idx_pesanan_status` (`status`),
   ADD KEY `idx_pesanan_tanggal` (`dibuat_pada`);
 
---
--- Indexes for table `produk`
---
 ALTER TABLE `produk`
   ADD PRIMARY KEY (`id_produk`),
   ADD UNIQUE KEY `uk_produk_slug` (`slug`),
   ADD KEY `idx_produk_kategori` (`id_kategori`);
 
---
--- AUTO_INCREMENT for dumped tables
---
 
---
--- AUTO_INCREMENT for table `admin`
---
 ALTER TABLE `admin`
   MODIFY `id_admin` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
---
--- AUTO_INCREMENT for table `detail_pesanan`
---
+
 ALTER TABLE `detail_pesanan`
   MODIFY `id_detail` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
---
--- AUTO_INCREMENT for table `kategori`
---
+
 ALTER TABLE `kategori`
   MODIFY `id_kategori` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
---
--- AUTO_INCREMENT for table `pesanan`
---
+
 ALTER TABLE `pesanan`
   MODIFY `id_pesanan` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
---
--- AUTO_INCREMENT for table `produk`
---
+
 ALTER TABLE `produk`
   MODIFY `id_produk` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
---
--- Constraints for dumped tables
---
 
---
--- Constraints for table `detail_pesanan`
---
 ALTER TABLE `detail_pesanan`
   ADD CONSTRAINT `fk_detail_pesanan` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_detail_produk` FOREIGN KEY (`id_produk`) REFERENCES `produk` (`id_produk`) ON UPDATE CASCADE;
 
---
--- Constraints for table `produk`
---
+
 ALTER TABLE `produk`
   ADD CONSTRAINT `fk_produk_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`) ON UPDATE CASCADE;
 COMMIT;
