@@ -73,11 +73,11 @@ body { background: #171717; color: #fff; }
 .sidebar { width: 245px; height: 100vh; position: fixed; background: #101010; padding: 30px 20px; border-right: 1px solid #333; }
 .logo { color: #ffcc33; font-size: 27px; font-weight: bold; margin-bottom: 45px; }
 .sidebar p { color: #999; font-size: 12px; margin: 20px 12px 12px; }
-.sidebar a { display: block; padding: 14px; margin-bottom: 9px; color: #ddd; text-decoration: none; border-radius: 8px; }
+.sidebar a { display: block; padding: 14px; margin-bottom: 9px; color: #ddd; text-decoration: none; }
 .sidebar a:hover, .sidebar a.active { background: #ffcc33; color: #171717; font-weight: bold; }
 .main { margin-left: 245px; padding: 35px; }
 h1 { color: #ffcc33; margin-bottom: 25px; }
-.section { background: #222; padding: 25px; border-radius: 12px; overflow-x: auto; }
+.section { background: #222; padding: 25px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 12px; text-align: left; border-bottom: 1px solid #444; }
 th { color: #ffcc33; }

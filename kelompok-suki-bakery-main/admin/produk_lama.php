@@ -51,7 +51,6 @@ body {
     margin-bottom: 9px;
     color: #ddd;
     text-decoration: none;
-    border-radius: 8px;
 }
 
 .sidebar a:hover,
@@ -91,7 +90,6 @@ body {
     padding: 12px;
     width: 280px;
     border: 1px solid #444;
-    border-radius: 7px;
     background: #252525;
     color: white;
 }
@@ -101,7 +99,6 @@ body {
     color: #171717;
     padding: 12px 18px;
     border: none;
-    border-radius: 7px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
@@ -110,7 +107,7 @@ body {
 .table-box {
     background: #222;
     padding: 20px;
-    border-radius: 12px;
+
     overflow-x: auto;
 }
 
