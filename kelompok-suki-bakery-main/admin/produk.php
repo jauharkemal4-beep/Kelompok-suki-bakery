@@ -70,7 +70,6 @@ $hasil = $stmt->get_result();
                     <td class="<?= (int)$r['stok'] === 0 ? 'stok-habis' : '' ?>"><?= (int)$r['stok'] ?></td>
                     <td>
                         <span class="badge <?= $r['tersedia'] ? 'hijau' : 'abu' ?>"><?= $r['tersedia'] ? 'Tersedia' : 'Nonaktif' ?></span>
-                        <?php if ($r['unggulan']): ?><span class="badge kuning">Unggulan</span><?php endif; ?>
                     </td>
                     <td>
                         <div class="aksi">
