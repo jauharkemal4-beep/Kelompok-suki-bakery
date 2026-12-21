@@ -64,7 +64,6 @@ function form_produk($d, $error, $tombol, $kategori){
             <textarea name="deskripsi" rows="4"><?= h($d['deskripsi']) ?></textarea></div>
         <div class="field">
             <label class="cek"><input type="checkbox" name="tersedia" value="1" <?= $d['tersedia'] ? 'checked' : '' ?>> Tersedia</label>
-            <label class="cek"><input type="checkbox" name="unggulan" value="1" <?= $d['unggulan'] ? 'checked' : '' ?>> Produk unggulan</label>
         </div>
         <div class="field"><label>Foto (JPG/PNG/WEBP, maks 2 MB)</label>
             <input type="file" name="gambar" accept=".jpg,.jpeg,.png,.webp">

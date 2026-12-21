@@ -5,7 +5,7 @@ require '_produk_fungsi.php';
 require '_tema.php';
 
 $kategori = ambil_kategori($koneksi);
-$d = ['id_kategori'=>array_key_first($kategori) ?? 0,'nama_produk'=>'','deskripsi'=>'','harga'=>0,'stok'=>0,'gambar'=>'','tersedia'=>1,'unggulan'=>0];
+$d = ['id_kategori'=>array_key_first($kategori) ?? 0,'nama_produk'=>'','deskripsi'=>'','harga'=>0,'stok'=>0,'gambar'=>'','tersedia'=>1];
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -15,7 +15,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $d['stok'] = max(0, (int)($_POST['stok'] ?? 0));
     $d['deskripsi'] = trim($_POST['deskripsi'] ?? '');
     $d['tersedia'] = isset($_POST['tersedia']) ? 1 : 0;
-    $d['unggulan'] = isset($_POST['unggulan']) ? 1 : 0;
 
     if ($d['nama_produk'] === '' || !isset($kategori[$d['id_kategori']])) {
         $error = 'Nama dan kategori wajib diisi.';
@@ -25,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!$error) {
         $slug = buat_slug($koneksi, $d['nama_produk']);
-        $s = $koneksi->prepare("INSERT INTO produk (id_kategori,nama_produk,slug,deskripsi,harga,stok,gambar,tersedia,unggulan) VALUES (?,?,?,?,?,?,?,?,?)");
-        $s->bind_param('isssdisii', $d['id_kategori'], $d['nama_produk'], $slug, $d['deskripsi'], $d['harga'], $d['stok'], $gambar, $d['tersedia'], $d['unggulan']);
+        $s = $koneksi->prepare("INSERT INTO produk (id_kategori,nama_produk,slug,deskripsi,harga,stok,gambar,tersedia) VALUES (?,?,?,?,?,?,?)");
+        $s->bind_param('isssdisii', $d['id_kategori'], $d['nama_produk'], $slug, $d['deskripsi'], $d['harga'], $d['stok'], $gambar, $d['tersedia'],);
         $s->execute();
         header('Location: produk.php?pesan=ditambahkan'); exit;
     }

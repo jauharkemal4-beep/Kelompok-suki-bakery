@@ -19,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $d['stok'] = max(0, (int)($_POST['stok'] ?? 0));
     $d['deskripsi'] = trim($_POST['deskripsi'] ?? '');
     $d['tersedia'] = isset($_POST['tersedia']) ? 1 : 0;
-    $d['unggulan'] = isset($_POST['unggulan']) ? 1 : 0;
 
     if ($d['nama_produk'] === '' || !isset($kategori[$d['id_kategori']])) {
         $error = 'Nama dan kategori wajib diisi.';
@@ -28,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!$error) {
         $gambar = $gambar_baru ?: $d['gambar'];
-        $s = $koneksi->prepare("UPDATE produk SET id_kategori=?, nama_produk=?, deskripsi=?, harga=?, stok=?, gambar=?, tersedia=?, unggulan=? WHERE id_produk=?");
-        $s->bind_param('issdisiii', $d['id_kategori'], $d['nama_produk'], $d['deskripsi'], $d['harga'], $d['stok'], $gambar, $d['tersedia'], $d['unggulan'], $id);
+        $s = $koneksi->prepare("UPDATE produk SET id_kategori=?, nama_produk=?, deskripsi=?, harga=?, stok=?, gambar=?, tersedia=? WHERE id_produk=?");
+        $s->bind_param('issdisiii', $d['id_kategori'], $d['nama_produk'], $d['deskripsi'], $d['harga'], $d['stok'], $gambar, $d['tersedia'], $id);
         $s->execute();
         header('Location: produk.php?pesan=diperbarui'); exit;
     }

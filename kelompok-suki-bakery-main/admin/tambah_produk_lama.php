@@ -20,7 +20,7 @@ if (isset($_POST['simpan'])) {
 
     $sql = "INSERT INTO produk
             (id_kategori, nama_produk, slug, deskripsi,
-             harga, stok, tersedia, unggulan)
+             harga, stok, tersedia)
             VALUES (?, ?, ?, ?, ?, ?, 1, 0)";
 
     $stmt = mysqli_prepare($conn, $sql);
