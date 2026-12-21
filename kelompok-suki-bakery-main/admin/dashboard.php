@@ -105,7 +105,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         background: #fff;
         color: #222;
         padding: 25px;
-        border-bottom: 5px solid #ffcc33;
+        
     }
 
     .card p {
