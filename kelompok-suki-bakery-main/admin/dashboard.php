@@ -32,7 +32,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         width: 245px;
         height: 100vh;
         position: fixed;
-        background: #101010;
+        background: #363737
         padding: 30px 20px;
         border-right: 1px solid #333;
     }
@@ -90,7 +90,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
     }
 
     .admin {
-        background: #292929;
+        background: #363737;
         padding: 12px 20px;
     }
 
