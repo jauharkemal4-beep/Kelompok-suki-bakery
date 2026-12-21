@@ -94,7 +94,6 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         padding: 12px 20px;
     }
 
-   
     .cards {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -169,12 +168,20 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
             gap: 15px;
         }
     }
+    
+    .menu-toggle { display: none; position: fixed; top: 12px; left: 12px; z-index: 30; width: 42px; height: 42px; border: 0; border-radius: 8px; background: #ffcc33; color: #171717; font-size: 22px; cursor: pointer; }
+    @media (max-width: 800px) {
+        .menu-toggle { display: block; }
+        .sidebar { position: fixed; top: 0; left: 0; width: 245px; height: 100vh; padding-top: 70px; z-index: 20; transform: translateX(-100%); transition: transform .25s; overflow-y: auto; }
+        .sidebar.buka { transform: none; }
+        .main { margin-left: 0; padding: 70px 16px 20px; }
+    }
     </style>
     </head>
 
     <body>
 
-    
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
     <div class="sidebar">
 
         <div class="logo">K1 Bakery.</div>
@@ -199,7 +206,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
 
         <p>LAINNYA</p>
 
-       <a href="logout.php" onclick="return confirm('Yakin ingin logout?');">Logout</a>
+        <a href="logout.php" onclick="return confirm('Yakin ingin logout?');">Logout</a>
 
     </div>
 
@@ -213,7 +220,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
             </div>
         </div>
 
-       <div class="cards">
+    <div class="cards">
 
     <div class="card">
         <p>Total Produk</p>
@@ -247,7 +254,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
                     </tr>
                 </thead>
 
-               <tbody>
+            <tbody>
 <?php if (mysqli_num_rows($pesananTerbaru) == 0) { ?>
     <tr>
         <td colspan="4">Belum ada data</td>
@@ -268,6 +275,15 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
         </div>
 
     </div>
-
+<script>
+(function () {
+    var sidebar = document.querySelector('.sidebar');
+    var tombol = document.getElementById('menuToggle');
+    tombol.addEventListener('click', function () { sidebar.classList.toggle('buka'); });
+    document.addEventListener('click', function (e) {
+        if (!sidebar.contains(e.target) && !tombol.contains(e.target)) sidebar.classList.remove('buka');
+    });
+})();
+</script>
     </body>
     </html>

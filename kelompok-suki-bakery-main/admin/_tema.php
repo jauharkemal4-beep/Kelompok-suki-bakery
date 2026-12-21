@@ -59,9 +59,12 @@ td img { width: 60px; height: 60px; object-fit: cover;  display: block; backgrou
 .foto-sekarang small { color: #999; }
 .form-aksi { display: flex; gap: 10px; margin-top: 24px; }
 
+.menu-toggle { display: none; position: fixed; top: 12px; left: 12px; z-index: 30; width: 42px; height: 42px; border: 0; border-radius: 8px; background: #ffcc33; color: #171717; font-size: 22px; cursor: pointer; }
 @media (max-width: 800px) {
-    .sidebar { position: static; width: 100%; height: auto; }
-    .main { margin-left: 0; padding: 20px; }
+    .menu-toggle { display: block; }
+    .sidebar { position: fixed; top: 0; left: 0; width: 245px; height: 100vh; padding-top: 70px; z-index: 20; transform: translateX(-100%); transition: transform .25s; overflow-y: auto; }
+    .sidebar.buka { transform: none; }
+    .main { margin-left: 0; padding: 70px 16px 20px; }
 }
 </style>
 <?php }
@@ -69,6 +72,7 @@ td img { width: 60px; height: 60px; object-fit: cover;  display: block; backgrou
 function tema_sidebar($aktif) {
     $menu = ['dashboard' => 'Dashboard', 'produk' => 'Produk', 'pesanan' => 'Pesanan', 'pelanggan' => 'Pelanggan'];
     ?>
+<button class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
 <div class="sidebar">
     <div class="logo">K1 Bakery.</div>
     <p>MENU UTAMA</p>
@@ -78,4 +82,14 @@ function tema_sidebar($aktif) {
     <p>LAINNYA</p>
     <a href="logout.php">Logout</a>
 </div>
+<script>
+(function () {
+    var sidebar = document.querySelector('.sidebar');
+    var tombol = document.getElementById('menuToggle');
+    tombol.addEventListener('click', function () { sidebar.classList.toggle('buka'); });
+    document.addEventListener('click', function (e) {
+        if (!sidebar.contains(e.target) && !tombol.contains(e.target)) sidebar.classList.remove('buka');
+    });
+})();
+</script>
 <?php }
