@@ -2,6 +2,7 @@
 require_once 'cek_login.php';
 require '../config/koneksi.php';
 require '_produk_fungsi.php';
+require '_tema.php';
 
 $kategori = ambil_kategori($koneksi);
 $d = ['id_kategori'=>array_key_first($kategori) ?? 0,'nama_produk'=>'','deskripsi'=>'','harga'=>0,'stok'=>0,'gambar'=>'','tersedia'=>1,'unggulan'=>0];
@@ -32,8 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tambah Produk</title></head>
-<body style="font-family:sans-serif;margin:16px">
+<html lang="id">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tambah Produk | K1 Bakery</title>
+    <?php tema_css(); ?>
+</head>
+<body>
+<?php tema_sidebar('produk'); ?>
+
+<div class="main">
     <h1>Tambah Produk</h1>
-    <?php form_produk($d, $error, 'Simpan', $kategori); ?>
-</body></html>
+    <div class="section">
+        <?php form_produk($d, $error, 'Simpan', $kategori); ?>
+    </div>
+</div>
+
+</body>
+</html>

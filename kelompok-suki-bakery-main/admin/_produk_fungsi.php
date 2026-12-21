@@ -46,30 +46,36 @@ function upload_gambar($file, $folder){
 function form_produk($d, $error, $tombol, $kategori){
     global $folder_gambar;
     ?>
-    <?php if ($error): ?><p style="color:#c00"><?= h($error) ?></p><?php endif; ?>
-    <form method="post" enctype="multipart/form-data">
-        <p><label>Nama produk<br>
-            <input type="text" name="nama_produk" value="<?= h($d['nama_produk']) ?>" required maxlength="120"></label></p>
-        <p><label>Kategori<br>
+    <?php if ($error): ?><div class="alert err"><?= h($error) ?></div><?php endif; ?>
+    <form method="post" enctype="multipart/form-data" class="form-produk">
+        <div class="field"><label>Nama produk</label>
+            <input type="text" name="nama_produk" value="<?= h($d['nama_produk']) ?>" required maxlength="120"></div>
+        <div class="field"><label>Kategori</label>
             <select name="id_kategori" required>
                 <?php foreach ($kategori as $id => $nama): ?>
                     <option value="<?= (int)$id ?>" <?= (int)$d['id_kategori']===(int)$id ? 'selected' : '' ?>><?= h($nama) ?></option>
                 <?php endforeach; ?>
-            </select></label></p>
-        <p><label>Harga (Rp)<br>
-            <input type="number" name="harga" value="<?= h((float)$d['harga']) ?>" min="0" step="any" required></label></p>
-        <p><label>Stok<br>
-            <input type="number" name="stok" value="<?= (int)$d['stok'] ?>" min="0" required></label></p>
-        <p><label>Deskripsi<br>
-            <textarea name="deskripsi" rows="4" cols="40"><?= h($d['deskripsi']) ?></textarea></label></p>
-        <p><label><input type="checkbox" name="tersedia" value="1" <?= $d['tersedia'] ? 'checked' : '' ?>> Tersedia</label><br>
-           <label><input type="checkbox" name="unggulan" value="1" <?= $d['unggulan'] ? 'checked' : '' ?>> Produk unggulan</label></p>
-        <p><label>Foto (JPG/PNG/WEBP, maks 2 MB)<br>
-            <input type="file" name="gambar" accept=".jpg,.jpeg,.png,.webp"></label>
-            <?php if ($d['gambar']): ?><br><img src="<?= h($folder_gambar . basename($d['gambar'])) ?>" alt="" width="100"><br><small>Kosongkan kalau foto tidak diganti.</small><?php endif; ?>
-        </p>
-        <button type="submit"><?= h($tombol) ?></button>
-        <a href="produk.php">Batal</a>
+            </select></div>
+        <div class="field"><label>Harga (Rp)</label>
+            <input type="number" name="harga" value="<?= h((float)$d['harga']) ?>" min="0" step="any" required></div>
+        <div class="field"><label>Stok</label>
+            <input type="number" name="stok" value="<?= (int)$d['stok'] ?>" min="0" required></div>
+        <div class="field"><label>Deskripsi</label>
+            <textarea name="deskripsi" rows="4"><?= h($d['deskripsi']) ?></textarea></div>
+        <div class="field">
+            <label class="cek"><input type="checkbox" name="tersedia" value="1" <?= $d['tersedia'] ? 'checked' : '' ?>> Tersedia</label>
+            <label class="cek"><input type="checkbox" name="unggulan" value="1" <?= $d['unggulan'] ? 'checked' : '' ?>> Produk unggulan</label>
+        </div>
+        <div class="field"><label>Foto (JPG/PNG/WEBP, maks 2 MB)</label>
+            <input type="file" name="gambar" accept=".jpg,.jpeg,.png,.webp">
+            <?php if ($d['gambar']): ?>
+                <div class="foto-sekarang"><img src="<?= h($folder_gambar . basename($d['gambar'])) ?>" alt=""><small>Kosongkan kalau foto tidak diganti.</small></div>
+            <?php endif; ?>
+        </div>
+        <div class="form-aksi">
+            <button type="submit" class="btn"><?= h($tombol) ?></button>
+            <a href="produk.php" class="btn abu">Batal</a>
+        </div>
     </form>
     <?php
 }

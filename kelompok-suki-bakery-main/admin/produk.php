@@ -1,6 +1,8 @@
 <?php
-require '../config/koneksi.php';   
+require_once 'cek_login.php';
+require '../config/koneksi.php';
 require '_produk_fungsi.php';
+require '_tema.php';
 
 $kategori = ambil_kategori($koneksi);
 $pesan = $_GET['pesan'] ?? '';
@@ -30,48 +32,62 @@ $stmt->execute();
 $hasil = $stmt->get_result();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Produk - Admin</title>
-    <style>
-        body{font-family:sans-serif;margin:16px}
-        table{border-collapse:collapse;width:100%}
-        th,td{border:1px solid #ccc;padding:6px;text-align:left}
-        img{width:60px;height:60px;object-fit:cover}
-        .tabel{overflow-x:auto}
-    </style>
+    <title>Produk | K1 Bakery</title>
+    <?php tema_css(); ?>
 </head>
 <body>
+<?php tema_sidebar('produk'); ?>
+
+<div class="main">
     <h1>Data Produk</h1>
-    <?php if ($pesan): ?><p style="color:green">Data berhasil <?= h($pesan) ?>.</p><?php endif; ?>
-    <?php if ($gagal): ?><p style="color:#c00"><?= h($gagal) ?></p><?php endif; ?>
-    <p>
-        <a href="tambah_produk.php">+ Tambah produk</a> |
-        <a href="produk.php">Semua</a>
-        <?php foreach ($kategori as $id => $nama): ?> | <a href="?kategori=<?= (int)$id ?>"><?= h($nama) ?></a><?php endforeach; ?>
-    </p>
-    <div class="tabel">
-    <table>
-        <tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr>
-        <?php while ($r = $hasil->fetch_assoc()): ?>
-        <tr>
-            <td><?php if ($r['gambar']): ?><img src="<?= h($folder_gambar . basename($r['gambar'])) ?>" alt=""><?php endif; ?></td>
-            <td><?= h($r['nama_produk']) ?></td>
-            <td><?= h($kategori[(int)$r['id_kategori']] ?? '-') ?></td>
-            <td>Rp <?= number_format((float)$r['harga'], 0, ',', '.') ?></td>
-            <td><?= (int)$r['stok'] ?></td>
-            <td><?= $r['tersedia'] ? 'Tersedia' : 'Nonaktif' ?><?= $r['unggulan'] ? ' · Unggulan' : '' ?></td>
-            <td>
-                <a href="edit_produk.php?id=<?= (int)$r['id_produk'] ?>">Edit</a>
-                <form method="post" style="display:inline" onsubmit="return confirm('Hapus produk ini?')">
-                    <input type="hidden" name="hapus_id" value="<?= (int)$r['id_produk'] ?>">
-                    <button type="submit">Hapus</button>
-                </form>
-            </td>
-        </tr>
-        <?php endwhile; ?>
-    </table>
+    <?php if ($pesan): ?><div class="alert ok">Data berhasil <?= h($pesan) ?>.</div><?php endif; ?>
+    <?php if ($gagal): ?><div class="alert err"><?= h($gagal) ?></div><?php endif; ?>
+
+    <div class="section">
+        <div class="toolbar">
+            <a class="chip <?= $filter === 0 ? 'active' : '' ?>" href="produk.php">Semua</a>
+            <?php foreach ($kategori as $id => $nama): ?>
+                <a class="chip <?= $filter === (int)$id ? 'active' : '' ?>" href="?kategori=<?= (int)$id ?>"><?= h($nama) ?></a>
+            <?php endforeach; ?>
+            <span class="spacer"></span>
+            <a class="btn" href="tambah_produk.php">+ Tambah Produk</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+            <?php $ada = false; while ($r = $hasil->fetch_assoc()): $ada = true; ?>
+                <tr>
+                    <td><?php if ($r['gambar']): ?><img src="<?= h($folder_gambar . basename($r['gambar'])) ?>" alt=""><?php endif; ?></td>
+                    <td><?= h($r['nama_produk']) ?></td>
+                    <td><?= h($kategori[(int)$r['id_kategori']] ?? '-') ?></td>
+                    <td>Rp <?= number_format((float)$r['harga'], 0, ',', '.') ?></td>
+                    <td class="<?= (int)$r['stok'] === 0 ? 'stok-habis' : '' ?>"><?= (int)$r['stok'] ?></td>
+                    <td>
+                        <span class="badge <?= $r['tersedia'] ? 'hijau' : 'abu' ?>"><?= $r['tersedia'] ? 'Tersedia' : 'Nonaktif' ?></span>
+                        <?php if ($r['unggulan']): ?><span class="badge kuning">Unggulan</span><?php endif; ?>
+                    </td>
+                    <td>
+                        <div class="aksi">
+                            <a class="btn kecil abu" href="edit_produk.php?id=<?= (int)$r['id_produk'] ?>">Edit</a>
+                            <form method="post" onsubmit="return confirm('Hapus produk ini?')">
+                                <input type="hidden" name="hapus_id" value="<?= (int)$r['id_produk'] ?>">
+                                <button type="submit" class="btn kecil bahaya">Hapus</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            <?php endwhile; ?>
+            <?php if (!$ada): ?><tr><td colspan="7">Belum ada produk</td></tr><?php endif; ?>
+            </tbody>
+        </table>
     </div>
+</div>
+
 </body>
 </html>

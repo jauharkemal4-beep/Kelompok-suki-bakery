@@ -36,8 +36,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Edit Produk</title></head>
-<body style="font-family:sans-serif;margin:16px">
+<html lang="id">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Produk | K1 Bakery</title>
+    <?php tema_css(); ?>
+</head>
+<body>
+<?php tema_sidebar('produk'); ?>
+
+<div class="main">
     <h1>Edit Produk</h1>
-    <?php form_produk($d, $error, 'Perbarui', $kategori); ?>
-</body></html>
+    <div class="section">
+        <?php form_produk($d, $error, 'Perbarui', $kategori); ?>
+    </div>
+</div>
+
+</body>
+</html>
