@@ -24,7 +24,7 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
 
     body {
         background: #171717;
-        color: #fff;
+        color: beige;
     }
 
     
@@ -210,10 +210,6 @@ $pesananTerbaru = mysqli_query($conn, "SELECT kode_pesanan, nama_pembeli, dibuat
             <div>
                 <h1>Dashboard Admin</h1>
                 <p>Selamat datang di panel admin K1 Bakery.</p>
-            </div>
-
-            <div class="admin">
-                Admin K1 Bakery
             </div>
         </div>
 
